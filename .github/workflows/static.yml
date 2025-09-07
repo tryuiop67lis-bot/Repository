@@ -1,0 +1,27 @@
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+        // Contact form submission
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const formMessage = document.getElementById('formMessage');
+            formMessage.className = 'mt-4 text-center text-green-600';
+            formMessage.innerHTML = 'شكرًا لاستفسار المانجو! سنعود إليك قريبًا.';
+            formMessage.classList.remove('hidden');
+            this.reset();
+            setTimeout(() => {
+                formMessage.classList.add('hidden');
+            }, 5000);
+        });
+        // Add some fun scrolling effects
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            if (scrolled > 50) {
+                document.querySelector('header').classList.add('bg-white', 'shadow-md');
+            } else {
+                document.querySelector('header').classList.remove('bg-white', 'shadow-md');
+            }
+        });
+    </script>
+</body>
+</html>
+</content>
+</create_file>
